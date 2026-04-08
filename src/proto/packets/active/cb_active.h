@@ -11,8 +11,12 @@ typedef struct {
 	uint8_t pad[3];
 	// Here we need to put the metadata
 	// Ip address, some another shit...
-	struct AuthTag
+	struct AuthTag auth_tag;
 
 } CbNewConnection;
+
+CbNewConnection encode_cb_new_connection(uint8_t id, struct AuthTag auth_tag);
+
+CbNewConnection *decode_cb_new_connection(uint8_t *buf);
 
 #endif

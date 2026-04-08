@@ -3,8 +3,7 @@
 
 CbHandshake encode_cb_handshake(uint32_t seq) {
 	CbHandshake p = new_packet(CB_HANDSHAKE, seq);
-
-	p.length = ID + PAD + SEQ;
+	p.length = PACKET_SIZE(CbHandshake);
 
 	return CbHandshake;
 }

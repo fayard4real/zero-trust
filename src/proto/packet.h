@@ -8,10 +8,8 @@
 #define SEQ_SIZE 	sizeof(uint32_t)
 #define TAG_SIZE	sizeof(uint8_t * TAG_LENGTH)
 
-// With length
-#define HEADER_SIZE	sizeof(struct Packet);
-// Without length
-#define PACKET_SIZE 	sizeof(struct Packet) - LENGTH_SIZE;
+#define PACKET_SIZE(type) (sizeof(type) - LENGTH_SIZE)
+
 
 struct AuthTag {
 	uint8_t auth_tag[TAG_LENGTH];

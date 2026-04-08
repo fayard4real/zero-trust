@@ -2,14 +2,13 @@
 
 SbHandshake encode_sb_handshake(uint32_t seq, struct AuthTag auth_tag) {
 	SbHandshake p;
-	p.auth_tag = auth_tag;
-
-	Packet h = new_packet(id, seq);
+	struct Packet h = new_packet(SB_HANDSHAKE, seq);
 	
 	p.header = h;
-	p.id = SB_HANDSHAKE;
-	
-	p.header.length = ID_SIZE + PAD_SIZE + SEQ_SIZE + TAG_SIZE;
+	p.auth_tag = auth_tag;	
+	p.header.length = PACKET_SIZE(SbHandshake); 
+
+	return p;
 
 }
 
